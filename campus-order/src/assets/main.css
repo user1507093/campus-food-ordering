@@ -1,0 +1,211 @@
+/* ============================================================
+   全局样式与设计变量（开发文档 2.1 / 2.2 / 2.3）
+   颜色、圆角、阴影只允许在这里定义；页面内禁止裸色值。
+   ============================================================ */
+
+:root {
+  /* 颜色 */
+  --c-primary: #154f3e; /* 主色深墨绿 */
+  --c-primary-text: #cfd9d6; /* 主色底上的浅色文字 */
+  --c-green-light: #dce9e2; /* 浅绿：步进器按钮底 */
+  --c-bg: #f5f5ee; /* 页面背景米色 */
+  --c-card: #ffffff; /* 卡片白 */
+  --c-pill-bg: #fdfcfb; /* 未选中药丸底 */
+  --c-border: #e1e1d6; /* 药丸/卡片描边 */
+  --c-text: #1a1a1a; /* 主文字 */
+  --c-text-sub: #8a8a80; /* 次要文字 */
+  --c-accent: #e8542b; /* 强调橙红：价格 */
+  --c-focus: #e5a93d; /* 橙色：输入框聚焦描边 */
+  --c-bubble: #eaf1ed; /* 浅灰绿：AI 对话气泡底、菜品占位图底 */
+  --c-row-bg: #f4f4ee; /* 浅暖灰：购物车配送信息条底 */
+  --c-canvas: #e3e5da; /* 桌面宽屏画布背景（手机画框外） */
+
+  /* 圆角 */
+  --radius-pill: 23.5px; /* 药丸 */
+  --radius-card: 12px; /* 菜品卡片 */
+  --radius-lg: 16px; /* 购物车大卡 */
+
+  /* 阴影 */
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+  /* 尺寸 */
+  --tabbar-h: 59px; /* 底部 Tab 高度（实测 58.67px，取整避免遮挡） */
+}
+
+/* ---------- 基础重置 ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--c-bg);
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  color: var(--c-text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+  background-color: var(--c-bg);
+}
+
+/* ---------- 桌面预览：手机画布（移动端不生效） ---------- */
+@media (min-width: 560px) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--c-canvas);
+  }
+
+  /* 桌面预览时由画布自身滚动，滚动条贴在手机画布右侧，更接近真机 */
+  #app {
+    height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-radius: 28px;
+    box-shadow:
+      0 0 0 1px rgba(21, 79, 62, 0.06),
+      0 24px 60px rgba(0, 0, 0, 0.16);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(21, 79, 62, 0.25) transparent;
+  }
+
+  #app::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  #app::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  #app::-webkit-scrollbar-thumb {
+    background-color: rgba(21, 79, 62, 0.25);
+    border-radius: 3px;
+  }
+
+  /* 底部 Tab 与画框同宽、同圆角，避免变成悬浮白条 */
+  .tabbar {
+    border-radius: 0 0 28px 28px;
+  }
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- 交互反馈 ---------- */
+button {
+  font-family: inherit;
+  transition: transform 0.12s ease;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+input {
+  font-family: inherit;
+}
+
+/* ---------- 图标体系（CSS mask，颜色跟随 color） ---------- */
+.icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+/* 已有图标（iconfont 中文名） */
+.icon-logo {
+  --icon: url('./icons/logo-bowl.svg');
+}
+.icon-pin {
+  --icon: url('./icons/位置.svg');
+}
+.icon-menu {
+  --icon: url('./icons/basket.svg');
+}
+.icon-chat {
+  --icon: url('./icons/聊天.svg');
+}
+.icon-check {
+  --icon: url('./icons/确认.svg');
+}
+.icon-back {
+  --icon: url('./icons/返回.svg');
+}
+.icon-right {
+  --icon: url('./icons/右.svg');
+}
+.icon-dish {
+  --icon: url('./icons/正餐.svg');
+}
+.icon-search {
+  --icon: url('./icons/搜索.svg');
+}
+.icon-close {
+  --icon: url('./icons/关闭.svg');
+}
+.icon-trash {
+  --icon: url('./icons/删除.svg');
+}
+
+/* 生成的图标（英文名） */
+.icon-cart {
+  --icon: url('./icons/cart.svg');
+}
+.icon-plus {
+  --icon: url('./icons/plus.svg');
+}
+.icon-minus {
+  --icon: url('./icons/minus.svg');
+}
+.icon-send {
+  --icon: url('./icons/send.svg');
+}
+.icon-sparkle {
+  --icon: url('./icons/sparkle.svg');
+}
+.icon-chef {
+  --icon: url('./icons/chef-hat.svg');
+}
+.icon-arrow-ur {
+  --icon: url('./icons/arrow-up-right.svg');
+}
+.icon-home {
+  --icon: url('./icons/主页.svg');
+}
+.icon-order {
+  --icon: url('./icons/订单.svg');
+}
+.icon-user {
+  --icon: url('./icons/我的.svg');
+}
+.icon-coupon {
+  --icon: url('./icons/优惠券.svg');
+}
+.icon-favorite {
+  --icon: url('./icons/收藏.svg');
+}
+.icon-profile {
+  --icon: url('./icons/个人中心.svg');
+}

@@ -1,0 +1,28 @@
+[Unit]
+Description=Campus Order Backend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www
+Group=www
+WorkingDirectory=/www/wwwroot/campus-order-api
+
+# 数据库账号与密钥放在服务器本地 app.env，避免写进仓库
+EnvironmentFile=/www/wwwroot/campus-order-api/app.env
+Environment=DB_USERNAME=campus
+
+# 只监听本机，由 Nginx 转发，避免 8080 暴露公网
+Environment=SERVER_ADDRESS=127.0.0.1
+
+# 2G 内存服务器建议限制 JVM 堆内存；固定时区，避免订单时间相差 8 小时
+# 如果 java 不在 /usr/bin/java，请用 readlink -f $(which java) 查到真实路径后替换
+ExecStart=/usr/bin/java -Duser.timezone=Asia/Shanghai -Xms256m -Xmx512m -jar /www/wwwroot/campus-order-api/campus-order-api.jar
+
+SuccessExitStatus=143
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

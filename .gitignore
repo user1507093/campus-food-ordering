@@ -1,0 +1,48 @@
+# 密钥与本地配置（禁止提交）
+大模型api密匙.txt
+.env
+.env.*
+*.local
+
+# 后端构建产物与上传文件
+backend/target/
+backend/uploads/
+*.log
+
+# 前端依赖与构建产物
+campus-order/node_modules/
+campus-order/dist/
+campus-order/.vite/
+
+# IDE / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Trae 本地配置
+.trae/
+
+# 部署密钥与打包产物（禁止提交）
+deploy/ssh/
+deploy/*.jar
+deploy/*.zip
+deploy/app.env
+deploy/.tmp-init.sql
+
+# 含服务器地址 / 测试口令的部署与联调脚本（公开仓库不提交）
+deploy/*.py
+deploy/check_*.sh
+deploy/run_all_tests.sh
+deploy/ref-nav.jpg
+
+# 个人材料：课程报告（含姓名、学号）与报告截图，不公开
+项目报告/
+项目最终效果参考图/
+.screenshots/
+Snipaste_*.png
+
+# 根目录打包文件
+backend.zip
+*.docx
+~$*

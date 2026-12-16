@@ -1,0 +1,8 @@
+Vscode最新版
+Idea2024
+mysql8.0
+Node.js v26.14.0 LTS
+JDK 17.0.20.1
+navicat16
+apifox
+nvm

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <path d="M128 452h768c0 212-172 384-384 384S128 664 128 452z" fill="currentColor"/>
+  <path d="M432 864h160v56H432z" fill="currentColor"/>
+  <path d="M198 296l44-26 190 316-44 26z" fill="currentColor"/>
+  <path d="M282 248l44-26 156 258-44 26z" fill="currentColor"/>
+</svg>
